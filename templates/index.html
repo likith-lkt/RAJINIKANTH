@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>AI Question Generator</title>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+
+            min-height:100vh;
+
+            background:
+            linear-gradient(
+            135deg,
+            #4f46e5,
+            #7c3aed,
+            #ec4899
+            );
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
+
+            padding:30px;
+        }
+
+        .container{
+
+            width:100%;
+            max-width:700px;
+
+            background:white;
+
+            padding:40px;
+
+            border-radius:25px;
+
+            box-shadow:
+            0 15px 40px rgba(0,0,0,0.2);
+
+            animation:fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn{
+
+            from{
+                opacity:0;
+                transform:translateY(20px);
+            }
+
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+        .title{
+
+            text-align:center;
+
+            font-size:42px;
+
+            font-weight:700;
+
+            background:
+            linear-gradient(
+            90deg,
+            #4f46e5,
+            #ec4899
+            );
+
+            -webkit-background-clip:text;
+
+            -webkit-text-fill-color:transparent;
+
+            margin-bottom:10px;
+        }
+
+        .subtitle{
+
+            text-align:center;
+
+            color:#666;
+
+            font-size:18px;
+
+            margin-bottom:35px;
+        }
+
+        .upload-box{
+
+            border:3px dashed #7c3aed;
+
+            padding:45px;
+
+            border-radius:20px;
+
+            text-align:center;
+
+            margin-bottom:25px;
+
+            background:#f9f5ff;
+
+            transition:0.3s;
+        }
+
+        .upload-box:hover{
+
+            background:#f3e8ff;
+        }
+
+        .upload-box h2{
+
+            color:#4f46e5;
+
+            margin-bottom:15px;
+        }
+
+        input[type=file]{
+
+            margin-top:15px;
+
+            font-size:16px;
+        }
+
+        .select-box{
+
+            margin-bottom:25px;
+        }
+
+        .select-box label{
+
+            display:block;
+
+            margin-bottom:10px;
+
+            font-weight:600;
+
+            color:#333;
+        }
+
+        select{
+
+            width:100%;
+
+            padding:15px;
+
+            border:none;
+
+            border-radius:12px;
+
+            background:#f3f4f6;
+
+            font-size:16px;
+
+            outline:none;
+        }
+
+        .btn{
+
+            width:100%;
+
+            padding:18px;
+
+            border:none;
+
+            border-radius:15px;
+
+            background:
+            linear-gradient(
+            90deg,
+            #4f46e5,
+            #ec4899
+            );
+
+            color:white;
+
+            font-size:18px;
+
+            font-weight:600;
+
+            cursor:pointer;
+
+            transition:0.3s;
+        }
+
+        .btn:hover{
+
+            transform:scale(1.03);
+
+            box-shadow:
+            0 10px 20px rgba(124,58,237,0.4);
+        }
+
+        .footer{
+
+            margin-top:20px;
+
+            text-align:center;
+
+            color:#777;
+
+            font-size:14px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1 class="title">
+             Question Extracter 
+        </h1>
+
+        <p class="subtitle">
+            NLP Based Educational System
+        </p>
+
+        <form
+        action="/generate"
+        method="POST"
+        enctype="multipart/form-data">
+
+            <div class="upload-box">
+
+                <h2>
+                    Upload PDF File
+                </h2>
+
+                <p>
+                    Select any educational PDF
+                </p>
+
+                <input
+                type="file"
+                name="file"
+                accept=".pdf"
+                required>
+
+            </div>
+
+            <div class="select-box">
+
+                <label>
+                    Select Difficulty Level
+                </label>
+
+                <select name="difficulty">
+
+                    <option value="Easy">
+                        Easy Level
+                    </option>
+
+                    <option value="Medium">
+                        Medium Level
+                    </option>
+
+                    <option value="Hard">
+                        Hard Level
+                    </option>
+
+                </select>
+
+            </div>
+
+            <button
+            class="btn"
+            type="submit">
+
+                Extract  Questions
+
+            </button>
+
+        </form>
+
+        <div class="footer">
+
+            100% Secure • NLP Powered Educational System
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
